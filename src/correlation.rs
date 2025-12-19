@@ -185,6 +185,7 @@ where
 mod cov_tests {
     use super::*;
     use ndarray::array;
+    use ndarray::Array2;
     use ndarray_rand::rand;
     use ndarray_rand::rand_distr::Uniform;
     use ndarray_rand::RandomExt;
@@ -206,9 +207,9 @@ mod cov_tests {
     fn covariance_matrix_is_symmetric(bound: f64) -> bool {
         let n_random_variables = 3;
         let n_observations = 4;
-        let a = Array::random(
+        let a = Array2::random(
             (n_random_variables, n_observations),
-            Uniform::new(-bound.abs(), bound.abs()),
+            Uniform::new(-bound.abs(), bound.abs()).unwrap(),
         );
         let covariance = a.cov(1.).unwrap();
         abs_diff_eq!(covariance, &covariance.t(), epsilon = 1e-8)
@@ -219,7 +220,10 @@ mod cov_tests {
     fn test_invalid_ddof() {
         let n_random_variables = 3;
         let n_observations = 4;
-        let a = Array::random((n_random_variables, n_observations), Uniform::new(0., 10.));
+        let a = Array2::random(
+            (n_random_variables, n_observations),
+            Uniform::new(0., 10.).unwrap(),
+        );
         let invalid_ddof = (n_observations as f64) + rand::random::<f64>().abs();
         let _ = a.cov(invalid_ddof);
     }
@@ -288,7 +292,7 @@ mod cov_tests {
 mod pearson_correlation_tests {
     use super::*;
     use ndarray::array;
-    use ndarray::Array;
+    use ndarray::Array2;
     use ndarray_rand::rand_distr::Uniform;
     use ndarray_rand::RandomExt;
     use quickcheck_macros::quickcheck;
@@ -297,9 +301,9 @@ mod pearson_correlation_tests {
     fn output_matrix_is_symmetric(bound: f64) -> bool {
         let n_random_variables = 3;
         let n_observations = 4;
-        let a = Array::random(
+        let a = Array2::random(
             (n_random_variables, n_observations),
-            Uniform::new(-bound.abs(), bound.abs()),
+            Uniform::new(-bound.abs(), bound.abs()).unwrap(),
         );
         let pearson_correlation = a.pearson_correlation().unwrap();
         abs_diff_eq!(

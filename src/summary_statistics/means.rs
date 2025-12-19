@@ -89,20 +89,14 @@ where
     where
         A: Float + FromPrimitive,
     {
-        self.map(|x| x.recip())
-            .mean()
-            .map(|x| x.recip())
-            .ok_or(EmptyInput)
+        self.map(|x| x.recip()).mean().map(|x| x.recip())
     }
 
     fn geometric_mean(&self) -> Result<A, EmptyInput>
     where
         A: Float + FromPrimitive,
     {
-        self.map(|x| x.ln())
-            .mean()
-            .map(|x| x.exp())
-            .ok_or(EmptyInput)
+        self.map(|x| x.ln()).mean().map(|x| x.exp())
     }
 
     fn weighted_var(&self, weights: &Self, ddof: A) -> Result<A, MultiInputError>
